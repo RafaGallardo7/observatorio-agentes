@@ -35,10 +35,10 @@ GUIONISTA = obs.prompt("guionista", open("prompts/guionista.md").read(), etiquet
 with obs.traza("guion", agente="guionista", marca="asombrometro-lab", tema=tema) as t:
     with t.span("escribir", tipo="llm"):
         r = cliente.messages.create(model="claude-sonnet-5-5", system=str(GUIONISTA), messages=[...])
-        t.llamada(r, prompt=GUIONISTA)          # tokens, caché, costo y versión del prompt
+        t.llamada(r, prompt=GUIONISTA)  # tokens, caché, costo y versión del prompt
     with t.span("revisar", tipo="llm"):
         ...
-    t.puntuar("aprobado_por_editor", True)       # o más tarde: obs.puntuar(traza_id, ...)
+    t.puntuar("aprobado_por_editor", True)  # o más tarde: obs.puntuar(traza_id, ...)
 ```
 
 Otras formas de registrar, según cuánto quieras tocar tu código:
