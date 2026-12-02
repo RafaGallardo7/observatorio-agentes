@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "observatorio-agentes"
+version = "0.1.0"
+description = "Observabilidad para agentes de IA: trazas, tokens y costo por agente o marca, versiones de prompts y un tablero que las compara."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Rafael Gallardo", email = "RafaGallardo7@users.noreply.github.com" }]
+requires-python = ">=3.11"
+keywords = ["observability", "llm", "agents", "tracing", "tokens", "cost", "prompt-versioning", "claude"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+observatorio = "observatorio.cli:main"
+
+[project.urls]
+Repository = "https://github.com/RafaGallardo7/observatorio-agentes"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/observatorio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# La plantilla HTML/CSS del tablero va en un solo string; partirla la haría menos legible.
+"src/observatorio/tablero.py" = ["E501"]

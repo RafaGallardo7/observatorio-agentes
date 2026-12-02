@@ -1,0 +1,7 @@
+{
+  "_nota": "EJEMPLO: reemplaza estos valores con los precios vigentes (USD por millón de tokens) de https://platform.claude.com/docs/en/about-claude/pricing y guárdalo como precios.json.",
+  "_factor_cache_creada": 1.25,
+  "claude-opus-5-5": { "entrada": 4.0, "salida": 20.0, "cache_leida": 0.2 },
+  "claude-sonnet-5-5": { "entrada": 2.0, "salida": 10.0, "cache_leida": 0.1 },
+  "claude-haiku-5-5": { "entrada": 0.1, "salida": 0.5, "cache_leida": 0.01 }
+}
